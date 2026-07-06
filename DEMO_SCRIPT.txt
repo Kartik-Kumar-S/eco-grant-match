@@ -1,0 +1,104 @@
+================================================================================
+                    ECO-GRANT-MATCH — DEMO / PRESENTATION SCRIPT
+================================================================================
+Estimated Duration: 4 minutes
+Target Track: Track 1 — Agents for Good
+
+[Narrator]
+"Hello, judges and viewers! Welcome to the presentation of EcoGrantMatch, a 
+secure, multi-agent AI system built on the Google ADK 2.0 framework. 
+
+Grassroots environmental and social non-profits do incredible work on the 
+ground, but they face a massive barrier when it comes to matching with global 
+grants and writing highly structured proposals. Often, they lack the resources 
+to navigate complex compliance requirements, while funding organizations are 
+inundated with ineligible or misaligned requests. 
+
+EcoGrantMatch bridges this gap by securely automating the grant matching, 
+compliance verification, and proposal drafting processes under strict human 
+review."
+
+--------------------------------------------------------------------------------
+PART 1: ARCHITECTURE & SECURITY (1 minute)
+--------------------------------------------------------------------------------
+
+[Narrator]
+"Let's look at how the system is structured. When a user submits an organization 
+profile and target grant ID, the request is intercepted immediately by our 
+Security Checkpoint Node. 
+
+Unlike standard AI agents, EcoGrantMatch never sends raw inputs straight to an 
+LLM. 
+
+First, the Security Checkpoint scrubs PII such as emails, phone numbers, and Tax 
+IDs using precise regex filters. Second, it screens for prompt injection 
+attacks. Third, it enforces a domain-specific ethical policy filter, blocking 
+any proposals associated with weapons, tobacco, or fossil fuel expansions. 
+Finally, it generates a structured JSON audit log for tracking and logging.
+
+If it passes, the clean data goes to the lead orchestrator."
+
+--------------------------------------------------------------------------------
+PART 2: THE MCP SERVER (30 seconds)
+--------------------------------------------------------------------------------
+
+[Narrator]
+"To ground the agent's decisions in real-world data, we implemented a custom Model 
+Context Protocol, or MCP, Server. 
+
+This server manages our local SQLite mock databases, exposing four specialized 
+tools to our agents: 
+- 'search_grants' and 'get_grant_details' for finding criteria.
+- 'get_nonprofit_history' to pull past performance data.
+- 'save_proposal_draft' to persist drafted files locally.
+
+This provides the system with a reliable, grounded source of truth."
+
+--------------------------------------------------------------------------------
+PART 3: INTERACTIVE WALKTHROUGH & TEST CASES (2 minutes)
+--------------------------------------------------------------------------------
+
+[Narrator]
+"Let's walk through our three main test cases using the ADK Playground UI.
+
+First, let's look at Case 1: The Ineligibility Warning. 
+A user submits 'GreenCoast Initiative' (founded in 2023) for 'grant-101'—which 
+requires at least 2 years of active operation. 
+
+Our lead orchestrator delegates the check to the specialized 'eligibility_checker' 
+sub-agent. The checker queries the MCP database, identifies the mismatch, and 
+returns a match score of 40/100. 
+
+Instead of generating a blank draft or failing silently, the workflow pauses at 
+our Human-in-the-Loop review node and presents a clear 'Grant Ineligibility Warning' 
+explaining the exact operational history deficit. The user can either type revisions 
+or try a different approach.
+
+Second, Case 2: The Success Case.
+We submit 'Forests For All' (founded in 2021) for the Community Reforestation 
+Grant. 
+
+The eligibility checker queries their history and confirms eligibility, returning 
+a score of 90/100. 
+
+The orchestrator then delegates to the 'proposal_drafter' sub-agent, which writes a 
+comprehensive proposal with an Executive Summary, Implementation Plan, and Budget 
+Justification. The draft is saved to the workspace via our MCP file tool and paused 
+at the review node. We can review the proposal in the UI and reply with 'approve' to 
+finalize.
+
+Third, Case 3: Ethical Alignment Rejection.
+If a bad actor attempts to submit a project seeking funding for fossil fuel expansion or coal plant research, the Security Checkpoint immediately flags the unethical keywords, rejects the request, and routes to a terminal security event, bypassing LLM execution entirely to save costs and prevent misuse."
+
+--------------------------------------------------------------------------------
+CONCLUSION (30 seconds)
+================================================================================
+
+[Narrator]
+"By combining robust security screening, structured multi-agent orchestration, 
+local MCP databases, and human-in-the-loop gates, EcoGrantMatch makes securing 
+funding accessible for grassroots groups while keeping the process compliant and 
+secure.
+
+Thank you for your time, and we are ready for your questions!"
+================================================================================
